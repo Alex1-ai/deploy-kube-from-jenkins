@@ -14,7 +14,6 @@ pipeline {
         stage('build image') {
             steps {
                 echo 'building the docker image...'
-                // Add your deployment commands here, e.g., kubectl apply -f deployment.yaml
             }
         }
 
@@ -28,7 +27,6 @@ pipeline {
             steps {
                 echo 'deploying docker image...'
                 sh 'kubectl create deployment nginx-deployment --image=nginx'
-                // Add your deployment commands here, e.g., kubectl apply -f deployment.yaml
             }
         }
     }
