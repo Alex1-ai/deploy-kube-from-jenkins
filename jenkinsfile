@@ -1,0 +1,36 @@
+#!/usr/bin/env groovy
+
+pipeline {
+    agent any
+    stages {
+        stage('build app') {
+            steps {
+                echo 'building the application...'
+                // Add your deployment commands here, e.g., kubectl apply -f deployment.yaml
+            }
+        }
+
+
+        stage('build image') {
+            steps {
+                echo 'building the docker image...'
+                // Add your deployment commands here, e.g., kubectl apply -f deployment.yaml
+            }
+        }
+
+
+
+        stage('deploy to kubernetes') {
+            environment {
+                AWS_ACCESS_KEY_ID = credentials('jenkins_aws-access-key-id')
+                AWS_SECRET_ACCESS_KEY = credentials('jenkins_aws-secret-access-key')
+
+            }
+            steps {
+                echo 'deploying docker image...'
+                sh 'kubectl create deployment nginx-deployment --image=nginx'
+                // Add your deployment commands here, e.g., kubectl apply -f deployment.yaml
+            }
+        }
+    }
+}
