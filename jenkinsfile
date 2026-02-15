@@ -24,7 +24,6 @@ pipeline {
             environment {
                 AWS_ACCESS_KEY_ID = credentials('jenkins_aws-access-key-id')
                 AWS_SECRET_ACCESS_KEY = credentials('jenkins_aws-secret-access-key')
-
             }
             steps {
                 echo 'deploying docker image...'
