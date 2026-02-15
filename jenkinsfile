@@ -21,8 +21,8 @@ pipeline {
 
         stage('deploy to kubernetes') {
             environment {
-                AWS_ACCESS_KEY_ID = credentials('jenkins_aws-access-key-id')
-                AWS_SECRET_ACCESS_KEY = credentials('jenkins_aws-secret-access-key')
+                AWS_ACCESS_KEY_ID = credentials('jenkins_aws_access_key_id')
+                AWS_SECRET_ACCESS_KEY = credentials('jenkins_aws_secret_access_key')
             }
             steps {
                 echo 'deploying docker image...'
